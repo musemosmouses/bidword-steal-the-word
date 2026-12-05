@@ -1,0 +1,98 @@
+/* styles.css — BIDWORD v3: dark green + gold, compact for a 1280x480 stage. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #0f2e1f;
+  color: #f2ead8;
+  font-family: Georgia, "Times New Roman", serif;
+  min-height: 100vh;
+}
+#app { max-width: 1280px; margin: 0 auto; padding: 12px 24px; }
+.screen { min-height: 440px; }
+
+/* Title screen */
+.title-screen { text-align: center; padding-top: 28px; }
+.title-screen h1 { font-size: 84px; letter-spacing: 10px; color: #e8c15a; line-height: 1; }
+.tagline { font-size: 26px; color: #f2ead8; margin: 10px 0 6px; font-style: italic; }
+.howto { font-size: 18px; color: #c9d6c2; margin-bottom: 16px; }
+.rules { display: flex; gap: 16px; justify-content: center; margin-bottom: 20px; }
+.rules p { background: #1a4a2e; border: 1px solid #2e6b44; border-radius: 8px; padding: 10px 14px; font-size: 15px; max-width: 300px; text-align: left; }
+.rules b { color: #e8c15a; }
+.seed { margin-top: 12px; font-size: 13px; color: #9db89a; }
+
+/* Buttons */
+button {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px; font-weight: bold;
+  background: #e8c15a; color: #12291d;
+  border: none; border-radius: 8px;
+  padding: 10px 22px; margin: 4px; cursor: pointer;
+}
+button:hover:not(:disabled) { background: #f2d06e; }
+button:focus-visible { outline: 2px solid #f2ead8; outline-offset: 2px; }
+button:disabled { background: #4a5a4e; color: #8a9a8e; cursor: not-allowed; }
+button.big { font-size: 20px; padding: 12px 30px; }
+.actions { margin: 10px 0; text-align: center; }
+
+/* Top bar: progress dots + lot label */
+.topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.dots { display: flex; gap: 6px; }
+.dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #e8c15a; background: transparent; }
+.dot.done { background: #e8c15a; }
+.dot.now { background: #7fb069; border-color: #7fb069; }
+.lot-label { font-size: 18px; color: #e8c15a; font-weight: bold; }
+
+/* Auction lot */
+.lot { display: flex; gap: 24px; align-items: center; margin-bottom: 12px; }
+.lot-tile { flex: 0 0 auto; }
+.bid-line { font-size: 22px; margin-bottom: 4px; }
+.lot-hint { font-size: 15px; color: #c9d6c2; margin-bottom: 8px; }
+.chip { display: inline-block; background: #1a4a2e; border: 1px solid #e8c15a; border-radius: 20px; padding: 5px 14px; font-size: 15px; }
+.chip b { color: #e8c15a; }
+
+/* Letter tiles */
+.tile {
+  display: inline-block; position: relative;
+  width: 46px; height: 46px; line-height: 46px; text-align: center;
+  background: #f2ead8; color: #12291d; font-weight: bold; font-size: 26px;
+  border-radius: 6px; margin: 2px; box-shadow: 0 2px 0 #b8a86a;
+}
+.tile.small { width: 30px; height: 30px; line-height: 30px; font-size: 17px; }
+.tile.big { width: 96px; height: 96px; line-height: 96px; font-size: 58px; }
+.tile-val { position: absolute; right: 3px; bottom: 1px; font-size: 10px; line-height: 1; color: #6a5a2e; }
+.tile.big .tile-val { font-size: 15px; right: 6px; bottom: 4px; }
+
+/* Players strip */
+.players { display: flex; gap: 12px; margin-bottom: 8px; }
+.player-row { flex: 1; background: #1a4a2e; border: 1px solid #2e6b44; border-radius: 8px; padding: 8px 10px; }
+.player-row.me { border-color: #e8c15a; }
+.player-name { font-size: 16px; font-weight: bold; }
+.player-name .dim { font-weight: normal; color: #9db89a; font-size: 13px; }
+.leader { color: #e8c15a; font-size: 13px; }
+.turn-mark { color: #7fb069; }
+.player-coins { font-size: 14px; color: #c9d6c2; margin: 2px 0 4px; }
+.player-tiles { min-height: 34px; }
+
+/* Bid log */
+.log { list-style: none; font-size: 13px; color: #9db89a; margin-top: 6px; }
+.log li { padding: 1px 0; }
+
+/* Build screen */
+.word-line { font-size: 52px; font-weight: bold; letter-spacing: 6px; text-align: center; color: #e8c15a; min-height: 64px; }
+.coins-line { text-align: center; font-size: 14px; color: #c9d6c2; margin: 6px 0; }
+.rack { text-align: center; margin: 8px 0; }
+.rack-tile { background: transparent; padding: 0; margin: 2px; border: none; }
+.rack-tile.used { opacity: 0.25; }
+.feedback { text-align: center; font-size: 16px; color: #e8c15a; min-height: 22px; margin: 4px 0; }
+.steal-panel { background: #1a4a2e; border: 1px solid #e8c15a; border-radius: 8px; padding: 8px 12px; margin: 8px 0; }
+.steal-panel h2 { font-size: 16px; color: #e8c15a; margin-bottom: 6px; }
+.steal-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.steal-btn { font-size: 14px; padding: 7px 12px; background: #2e6b44; color: #f2ead8; }
+.steal-btn:hover { background: #3a7d54; }
+.steal-note { font-size: 14px; color: #c9d6c2; }
+
+/* Results */
+.results { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 17px; }
+.results th, .results td { padding: 7px 10px; text-align: left; border-bottom: 1px solid #2e6b44; }
+.results th { color: #e8c15a; }
+.results tr.me td { background: #1a4a2e; }
+.screen h1 { font-size: 34px; color: #e8c15a; margin-bottom: 6px; }
